@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de administración · Vivero Bosque Vivo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin">
+
+<header class="adm-cab">
+  <a class="marca" href="/"><svg aria-hidden="true" width="22" height="27" viewBox="0 0 28 34"><path d="M14 1 L24 14 H19 L26 24 H17 V33 H11 V24 H2 L9 14 H4 Z" fill="#A9C79A"/></svg><span>Bosque Vivo · Panel</span></a>
+  <div class="adm-usuario oculto" id="usuario">
+    <span id="pendientes" class="estado oculto" style="background:#F6E7DA;color:#8A4F22">Cambios sin publicar</span>
+    <button type="button" class="btn btn-sm btn-cobre" id="publicar">Publicar cambios</button>
+    <button type="button" class="btn btn-sm btn-borde" id="descargar" style="color:#fff;border-color:#4A6358">Descargar JSON</button>
+    <span id="usuario-correo" class="small"></span>
+    <button type="button" class="btn btn-sm btn-blanco" id="salir">Cerrar sesión</button>
+  </div>
+</header>
+
+<!-- Login con GitHub -->
+<main class="adm-centro oculto" id="vista-login">
+  <form class="caja adm-login" id="form-login" novalidate>
+    <h1 style="font-size:28px">Ingresar al panel</h1>
+    <p class="muted small" id="login-intro">El panel guarda los cambios directamente en tu repositorio de GitHub y Vercel publica el sitio actualizado en menos de un minuto.</p>
+    <div class="campo oculto" id="campo-clave"><label for="l-clave">Contraseña del panel</label><input id="l-clave" type="password" autocomplete="current-password"></div>
+    <div class="campo" id="campo-repo"><label for="l-repo">Repositorio de GitHub</label><input id="l-repo" placeholder="usuario/repositorio" autocomplete="off" required></div>
+    <div class="campo" id="campo-token"><label for="l-token">Token de acceso de GitHub</label><input id="l-token" type="password" autocomplete="off" required><span class="ayuda">Token "fine-grained" con permiso <em>Contents: Read and write</em> solo para este repositorio. Ver README.</span></div>
+    <label class="check" id="campo-recordar"><input type="checkbox" id="l-recordar"> Recordar en este equipo</label>
+    <p class="adm-error oculto" id="login-error" role="alert"></p>
+    <button class="btn btn-verde" type="submit" id="btn-login">Ingresar</button>
+  </form>
+</main>
+
+<!-- Panel -->
+<div class="adm-panel oculto" id="vista-panel">
+  <nav class="adm-tabs" aria-label="Secciones del panel">
+    <button type="button" class="adm-tab" data-tab="especies" aria-selected="true">Especies</button>
+    <button type="button" class="adm-tab" data-tab="ejemplares" aria-selected="false">Ejemplares y QR</button>
+  </nav>
+
+  <!-- Especies -->
+  <section id="tab-especies" class="adm-seccion">
+    <div class="adm-barra">
+      <div>
+        <h1 class="adm-titulo">Especies del catálogo</h1>
+        <p class="muted small" id="esp-conteo"></p>
+      </div>
+      <div class="adm-barra-acc">
+        <label class="sr-only" for="esp-buscar">Buscar especie</label>
+        <input class="buscador" id="esp-buscar" type="search" placeholder="Buscar…">
+        <button type="button" class="btn btn-verde" id="esp-nueva">+ Nueva especie</button>
+      </div>
+    </div>
+    <div class="adm-tabla-caja">
+      <table class="adm-tabla">
+        <thead><tr><th>Especie</th><th>Tipo</th><th>Estado</th><th>Precio</th><th>Orden</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+        <tbody id="esp-filas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Ejemplares -->
+  <section id="tab-ejemplares" class="adm-seccion oculto">
+    <div class="adm-barra">
+      <div>
+        <h1 class="adm-titulo">Ejemplares y códigos QR</h1>
+        <p class="muted small">Cada ejemplar tiene un código único (BV-0001…) y un QR que abre su ficha.</p>
+      </div>
+      <button type="button" class="btn btn-borde" id="ej-imprimir">Imprimir etiquetas seleccionadas</button>
+    </div>
+
+    <form class="caja adm-lote" id="form-lote">
+      <h2 style="font-size:20px">Registrar nuevos ejemplares</h2>
+      <div class="adm-grid-4">
+        <div class="campo"><label for="lote-especie">Especie</label><select id="lote-especie" required></select></div>
+        <div class="campo"><label for="lote-cant">Cantidad</label><input id="lote-cant" type="number" min="1" max="200" value="1" required></div>
+        <div class="campo"><label for="lote-fecha">Fecha de propagación</label><input id="lote-fecha" type="date"></div>
+        <div class="campo"><label for="lote-estado">Estado</label><select id="lote-estado"><option>En vivero</option><option>Reservado</option><option>Vendido</option><option>Plantado</option></select></div>
+      </div>
+      <button class="btn btn-verde" type="submit">Crear ejemplares</button>
+    </form>
+
+    <div class="adm-barra" style="margin-top:28px">
+      <label class="check"><input type="checkbox" id="ej-todos"> Seleccionar todos</label>
+      <div class="adm-barra-acc">
+        <label class="sr-only" for="ej-filtro">Filtrar por especie</label>
+        <select class="buscador" id="ej-filtro" style="flex:0 1 280px"></select>
+      </div>
+    </div>
+    <div class="adm-tabla-caja">
+      <table class="adm-tabla">
+        <thead><tr><th><span class="sr-only">Seleccionar</span></th><th>QR</th><th>Código</th><th>Especie</th><th>Propagado</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+        <tbody id="ej-filas"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Editor de especie -->
+<dialog class="adm-dialogo" id="dlg-especie" aria-labelledby="dlg-titulo">
+  <form id="form-especie" method="dialog" novalidate>
+    <div class="adm-dlg-cab">
+      <h2 id="dlg-titulo" style="font-size:24px">Especie</h2>
+      <button type="button" class="btn btn-sm btn-borde" data-cerrar>Cerrar</button>
+    </div>
+    <div class="adm-dlg-cuerpo">
+      <div class="adm-grid-2">
+        <div class="campo"><label for="f-nombre">Nombre común *</label><input id="f-nombre" name="nombre" required maxlength="120"></div>
+        <div class="campo"><label for="f-slug">Identificador (URL) *</label><input id="f-slug" name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80"><span class="ayuda">Minúsculas y guiones. Ej: cipres-de-la-cordillera</span></div>
+        <div class="campo"><label for="f-cientifico">Nombre científico</label><input id="f-cientifico" name="cientifico" maxlength="120"></div>
+        <div class="campo"><label for="f-alt">Otros nombres</label><input id="f-alt" name="nombre_alt" maxlength="120"></div>
+        <div class="campo"><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo"><option>Árbol</option><option>Arbusto</option><option>Helecho</option><option>Otra</option></select></div>
+        <div class="campo"><label for="f-cons">Estado de conservación</label><input id="f-cons" name="estado_conservacion" maxlength="160" placeholder="Ej: Vulnerable"></div>
+        <div class="campo"><label for="f-precio">Precio (CLP)</label><input id="f-precio" name="precio" type="number" min="0" step="10"></div>
+        <div class="campo"><label for="f-orden">Orden en el catálogo</label><input id="f-orden" name="orden" type="number" value="100"></div>
+      </div>
+      <div class="adm-checks">
+        <label class="check"><input type="checkbox" name="disponible"> Disponible para la venta</label>
+        <label class="check"><input type="checkbox" name="destacada"> Especie insignia (destacada)</label>
+        <label class="check"><input type="checkbox" name="medicinal"> Uso medicinal tradicional</label>
+      </div>
+
+      <div class="campo"><label for="f-desc">Descripción</label><textarea id="f-desc" name="descripcion" maxlength="1200"></textarea></div>
+
+      <fieldset class="adm-fs"><legend>Foto</legend>
+        <div class="adm-foto">
+          <div class="adm-foto-prev" id="foto-prev"></div>
+          <div class="campo" style="flex:1">
+            <label for="f-foto-archivo">Subir imagen (JPG, PNG o WebP, máx. 3 MB)</label>
+            <input id="f-foto-archivo" type="file" accept="image/jpeg,image/png,image/webp">
+            <label for="f-foto">o URL de la imagen</label>
+            <input id="f-foto" name="foto" maxlength="500" placeholder="/… o https://…">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="adm-fs"><legend>Cuidados</legend>
+        <div class="adm-grid-2">
+          <div class="campo"><label for="f-luz">Luz</label><textarea id="f-luz" name="luz" maxlength="400"></textarea></div>
+          <div class="campo"><label for="f-riego">Riego</label><textarea id="f-riego" name="riego" maxlength="400"></textarea></div>
+          <div class="campo"><label for="f-sustrato">Sustrato</label><textarea id="f-sustrato" name="sustrato" maxlength="400"></textarea></div>
+          <div class="campo"><label for="f-manejo">Manejo y poda</label><textarea id="f-manejo" name="manejo" maxlength="400"></textarea></div>
+          <div class="campo"><label for="f-clima">Clima</label><textarea id="f-clima" name="clima" maxlength="400"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="adm-fs"><legend>Propiedades y usos</legend>
+        <div class="campo"><label for="f-usos">Usos y propiedades (uno por línea)</label><textarea id="f-usos" name="usos" maxlength="2000"></textarea></div>
+        <div class="adm-grid-2">
+          <div class="campo"><label for="f-prep">Preparación tradicional</label><textarea id="f-prep" name="preparacion" maxlength="600"></textarea></div>
+          <div class="campo"><label for="f-prec">Precauciones</label><textarea id="f-prec" name="precaucion" maxlength="600"></textarea></div>
+        </div>
+      </fieldset>
+      <p class="adm-error oculto" id="esp-error" role="alert"></p>
+    </div>
+    <div class="adm-dlg-pie">
+      <button type="button" class="btn btn-peligro" id="esp-borrar">Eliminar</button>
+      <span style="flex:1"></span>
+      <a class="btn btn-borde" id="esp-ver" target="_blank" rel="noopener">Ver ficha</a>
+      <button type="submit" class="btn btn-verde" id="esp-guardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="adm-aviso oculto" id="aviso" role="status"></div>
+
+<!-- Etiquetas para imprimir -->
+<div id="etiquetas" class="etiquetas" aria-hidden="true"></div>
+
+<script src="/qrcode.js"></script>
+<script src="/config.js"></script>
+<script src="/api.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

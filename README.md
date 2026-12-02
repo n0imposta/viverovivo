@@ -8,8 +8,8 @@ Sitio estático (HTML, CSS y JavaScript, sin compilación y **sin base de datos 
 
 Los datos viven en dos archivos del propio repositorio:
 
-- `data/plantas.json`: catálogo de especies.
-- `data/ejemplares.json`: ejemplares con su código QR.
+- `plantas.json`: catálogo de especies.
+- `ejemplares.json`: ejemplares con su código QR.
 
 El panel edita esos archivos **directamente en GitHub**. Vercel detecta el cambio y vuelve a publicar el sitio solo, en menos de un minuto.
 
@@ -17,7 +17,7 @@ El panel edita esos archivos **directamente en GitHub**. Vercel detecta el cambi
 
 ## 1. Publicar en Vercel
 
-1. Crea un repositorio en GitHub (por ejemplo `viverobosquevivo`) y sube **el contenido de esta carpeta**. `index.html`, `vercel.json` y las carpetas `admin`, `assets` y `data` deben quedar **en la raíz del repositorio**, no dentro de otra carpeta.
+1. Crea un repositorio en GitHub (por ejemplo `viverobosquevivo`) y sube **el contenido de esta carpeta**. todos los archivos deben quedar **en la raíz del repositorio**, no dentro de otra carpeta.
 2. En Vercel: **Add New… → Project** → importa ese repositorio.
 3. Configura así:
    - **Framework Preset:** Other
@@ -29,7 +29,7 @@ El panel edita esos archivos **directamente en GitHub**. Vercel detecta el cambi
 
 ## 2. Configurar el sitio
 
-Edita `assets/js/config.js` y sube el cambio:
+Edita `config.js` y sube el cambio:
 
 ```js
 window.BV_CONFIG = {
@@ -60,7 +60,7 @@ El token queda solo en tu navegador. Con “Recordar en este equipo” se guarda
 ## 4. Usar el panel
 
 - **Especies:** edita textos, cuidados, usos, precio, disponibilidad y foto. Solo una especie es la insignia (★).
-- **Fotos:** al subir una imagen (máx. 3 MB) se guarda en `assets/img/fotos/` del repositorio.
+- **Fotos:** al subir una imagen (máx. 3 MB) se guarda en `fotos/` del repositorio.
 - **Ejemplares y QR:** registra un lote (especie, cantidad, fecha) y se crean los códigos `BV-0001`, `BV-0002`… Puedes descargar cada QR o seleccionar varios e **imprimir etiquetas** (3 por fila, con nombre y código).
 - Los cambios quedan como borrador hasta que pulsas **Publicar cambios**. En ese momento se guardan en GitHub y Vercel actualiza el sitio en menos de un minuto.
 - **Descargar JSON** te deja un respaldo de los datos.
@@ -69,7 +69,7 @@ El token queda solo en tu navegador. Con “Recordar en este equipo” se guarda
 
 ## Opción rápida: servir desde tu PC con ngrok (sin Vercel ni GitHub)
 
-En este modo, `server.js` sirve el sitio y **guarda los datos en tu computador** (`data/*.json` y `assets/img/fotos/`). El panel entra con una contraseña local y los cambios se ven al instante.
+En este modo, `server.js` sirve el sitio y **guarda los datos en tu computador** (`plantas.json` y `ejemplares.json` y `fotos/`). El panel entra con una contraseña local y los cambios se ven al instante.
 
 1. Instala **Node.js LTS** desde https://nodejs.org.
 2. Instala **ngrok**: `winget install ngrok.ngrok`. Luego, una sola vez, configura tu token: `ngrok config add-authtoken TU_TOKEN`.
@@ -88,21 +88,11 @@ Ten en cuenta:
 
 ## Estructura
 
-```
-index.html, catalogo.html, planta.html, 404.html
-server.js, iniciar.bat   servidor local para tu PC (con ngrok)
-admin/             panel (index.html, admin.js, admin.css)
-assets/css         estilos
-assets/js          config.js, api.js y scripts de cada página
-assets/img         fotos del vivero (y fotos/ para las que subas desde el panel)
-assets/vendor      qrcode-generator
-data/              plantas.json y ejemplares.json
-vercel.json        rutas limpias, rewrites y cabeceras de seguridad (CSP)
-```
+Todos los archivos van en la **raíz del repositorio, sin carpetas**. Así se pueden subir arrastrándolos todos juntos en GitHub ("Add file → Upload files"). Las fotos que subas desde el panel quedan en la carpeta `fotos/`, que se crea sola.
 
 ## Notas sobre el contenido
 
 - Las especies provienen del *Estudio de línea de base ambiental y social del predio fiscal Las Horquetas, comuna de Cochamó* (ONG Puelo Patagonia, 2020), más boldo y matico, que son especies medicinales del vivero.
 - Los usos medicinales están redactados como **usos tradicionales** con precauciones. Revísalos con una fuente de salud antes de publicar.
 - **Alerce** (*Fitzroya cupressoides*) es Monumento Natural: solo propágalo con material de origen legal y documentado (consulta a CONAF). Está marcado como “Próximamente”.
-- `data/ejemplares.json` es público, porque el sitio lo lee para mostrar cada QR. No escribas datos personales de clientes en las notas.
+- `ejemplares.json` es público, porque el sitio lo lee para mostrar cada QR. No escribas datos personales de clientes en las notas.

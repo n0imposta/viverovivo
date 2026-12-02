@@ -38,7 +38,7 @@
       ]
     },
     {
-      "source": "/admin/(.*)",
+      "source": "/admin",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -51,16 +51,7 @@
       ]
     },
     {
-      "source": "/assets/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/data/(.*)",
+      "source": "/(plantas|ejemplares).json",
       "headers": [
         {
           "key": "Cache-Control",

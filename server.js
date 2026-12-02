@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Servidor local de Vivero Bosque Vivo (sin dependencias, Node 18+).
 // - Sirve el sitio con las mismas rutas que Vercel (/catalogo, /especie/<slug>, /arbol/<codigo>, /admin).
-// - Guarda los datos en data/*.json y las fotos en assets/img/fotos/ de esta carpeta.
+// - Guarda los datos en plantas.json y ejemplares.json, y las fotos en fotos/ de esta carpeta.
 // - El panel /admin entra con una contraseña local (crear con: node server.js clave).
 'use strict';
 const http = require('http');
@@ -14,9 +14,9 @@ const readline = require('readline');
 const RAIZ = __dirname;
 const PUERTO = parseInt(process.env.PORT || '8080', 10);
 const ARCHIVO_CLAVE = path.join(RAIZ, 'admin-clave.json');
-const DATOS = { plantas: path.join(RAIZ, 'data', 'plantas.json'), ejemplares: path.join(RAIZ, 'data', 'ejemplares.json') };
-const FOTOS = path.join(RAIZ, 'assets', 'img', 'fotos');
-const PRIVADOS = new Set(['server.js', 'admin-clave.json', 'iniciar.bat', 'iniciar.ps1', 'README.md', 'vercel.json', '.vercelignore', 'url-publica.txt', '.gitignore']);
+const DATOS = { plantas: path.join(RAIZ, 'plantas.json'), ejemplares: path.join(RAIZ, 'ejemplares.json') };
+const FOTOS = path.join(RAIZ, 'fotos');
+const PRIVADOS = new Set(['server.js', 'admin-clave.json', 'iniciar.bat', 'iniciar.ps1', 'README.md', 'vercel.json', '.vercelignore', 'url-publica.txt', '.gitignore', 'iniciar.bat']);
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -194,7 +194,7 @@ async function api(req, res, ruta) {
     const nombre = base + '-' + Date.now() + '.' + ext;
     await fsp.mkdir(FOTOS, { recursive: true });
     await fsp.writeFile(path.join(FOTOS, nombre), datos);
-    return enviar(res, 200, { url: '/assets/img/fotos/' + nombre });
+    return enviar(res, 200, { url: '/fotos/' + nombre });
   }
 
   return enviar(res, 404, { error: 'No encontrado' });
@@ -204,7 +204,7 @@ async function api(req, res, ruta) {
 async function estatico(req, res, ruta) {
   if (ruta.startsWith('/especie/') || ruta.startsWith('/arbol/')) ruta = '/planta.html';
   else if (ruta === '/') ruta = '/index.html';
-  else if (ruta === '/admin' || ruta === '/admin/') ruta = '/admin/index.html';
+  else if (ruta === '/admin/') ruta = '/admin.html';
   else if (!path.extname(ruta)) ruta += '.html';
 
   const archivo = path.normalize(path.join(RAIZ, ruta));
@@ -218,8 +218,8 @@ async function estatico(req, res, ruta) {
     const ext = path.extname(archivo).toLowerCase();
     const extra = {};
     if (rel.startsWith('admin')) { extra['Cache-Control'] = 'no-store'; extra['X-Robots-Tag'] = 'noindex, nofollow'; }
-    else if (rel.startsWith('data')) extra['Cache-Control'] = 'no-cache';
-    else if (rel.startsWith(path.join('assets', 'img'))) extra['Cache-Control'] = 'public, max-age=86400';
+    else if (ext === '.json') extra['Cache-Control'] = 'no-cache';
+    else if (['.jpg', '.jpeg', '.png', '.webp', '.svg'].includes(ext)) extra['Cache-Control'] = 'public, max-age=86400';
     enviar(res, 200, await fsp.readFile(archivo), TIPOS[ext] || 'application/octet-stream', extra);
   } catch (e) { no404(res); }
 }

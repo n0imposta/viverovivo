@@ -13,14 +13,14 @@ window.BV = (function () {
   }
 
   async function especies() {
-    return (await json('/data/plantas.json')).slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
+    return (await json('/plantas.json')).slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
   }
   async function especie(slug) {
-    return (await json('/data/plantas.json')).find((p) => p.slug === slug) || null;
+    return (await json('/plantas.json')).find((p) => p.slug === slug) || null;
   }
   async function ejemplar(codigo) {
     try {
-      const e = (await json('/data/ejemplares.json')).find((x) => x.codigo === codigo);
+      const e = (await json('/ejemplares.json')).find((x) => x.codigo === codigo);
       return e ? { codigo: e.codigo, especie_slug: e.especie_slug, fecha_propagacion: e.fecha_propagacion, estado: e.estado } : null;
     } catch (err) { return null; }
   }

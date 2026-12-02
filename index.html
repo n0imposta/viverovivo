@@ -3,181 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Panel de administración · Vivero Bosque Vivo</title>
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<title>Vivero Bosque Vivo · Ciprés de la cordillera y especies nativas en Cochamó</title>
+<meta name="description" content="Vivero de especies nativas en Cochamó, Región de Los Lagos. Propagamos el ciprés de la cordillera y árboles nativos del sur, con ficha QR de cuidados para cada planta.">
+<meta property="og:title" content="Vivero Bosque Vivo">
+<meta property="og:description" content="Cultivamos el futuro del ciprés de la cordillera. Árboles nativos del sur propagados en Cochamó.">
+<meta property="og:image" content="/helechos-cipreses.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css">
-<link rel="stylesheet" href="/admin/admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body class="admin">
+<body>
+<p class="aviso">Especie insignia: <strong>ciprés de la cordillera</strong> · Segundo Corral S/N, Cochamó · Región de Los Lagos</p>
+<nav class="nav" aria-label="Principal">
+  <div class="contenedor">
+    <a class="marca" href="/"><svg aria-hidden="true" width="26" height="32" viewBox="0 0 28 34"><path d="M14 1 L24 14 H19 L26 24 H17 V33 H11 V24 H2 L9 14 H4 Z" fill="#5E7F45"/></svg><span>Bosque Vivo</span></a>
+    <div class="nav-links">
+      <a href="/#cipres">El ciprés</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/#proceso">Nuestro proceso</a>
+      <a href="/#qr">Ficha QR</a>
+      <a class="btn btn-verde" href="/#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
 
-<header class="adm-cab">
-  <a class="marca" href="/"><svg aria-hidden="true" width="22" height="27" viewBox="0 0 28 34"><path d="M14 1 L24 14 H19 L26 24 H17 V33 H11 V24 H2 L9 14 H4 Z" fill="#A9C79A"/></svg><span>Bosque Vivo · Panel</span></a>
-  <div class="adm-usuario oculto" id="usuario">
-    <span id="pendientes" class="estado oculto" style="background:#F6E7DA;color:#8A4F22">Cambios sin publicar</span>
-    <button type="button" class="btn btn-sm btn-cobre" id="publicar">Publicar cambios</button>
-    <button type="button" class="btn btn-sm btn-borde" id="descargar" style="color:#fff;border-color:#4A6358">Descargar JSON</button>
-    <span id="usuario-correo" class="small"></span>
-    <button type="button" class="btn btn-sm btn-blanco" id="salir">Cerrar sesión</button>
+<header class="hero" id="inicio">
+  <img src="/helechos-cipreses.jpg" alt="Cipreses de la cordillera y helechos nativos en el vivero">
+  <div class="contenedor">
+    <p class="etiqueta-sup">Vivero de especies nativas · Cochamó</p>
+    <h1>Cultivamos el futuro del ciprés de la cordillera</h1>
+    <p class="lead">Árboles nativos del sur de Chile, propagados en Cochamó, aclimatados y sin agroquímicos. Cada planta trae su código QR con todo lo que necesitas para que crezca contigo.</p>
+    <div class="acciones">
+      <a class="btn btn-cobre" href="/especie/cipres-de-la-cordillera">Conoce el ciprés</a>
+      <a class="btn btn-blanco" href="/catalogo">Ver catálogo</a>
+    </div>
   </div>
 </header>
 
-<!-- Login con GitHub -->
-<main class="adm-centro oculto" id="vista-login">
-  <form class="caja adm-login" id="form-login" novalidate>
-    <h1 style="font-size:28px">Ingresar al panel</h1>
-    <p class="muted small" id="login-intro">El panel guarda los cambios directamente en tu repositorio de GitHub y Vercel publica el sitio actualizado en menos de un minuto.</p>
-    <div class="campo oculto" id="campo-clave"><label for="l-clave">Contraseña del panel</label><input id="l-clave" type="password" autocomplete="current-password"></div>
-    <div class="campo" id="campo-repo"><label for="l-repo">Repositorio de GitHub</label><input id="l-repo" placeholder="usuario/repositorio" autocomplete="off" required></div>
-    <div class="campo" id="campo-token"><label for="l-token">Token de acceso de GitHub</label><input id="l-token" type="password" autocomplete="off" required><span class="ayuda">Token "fine-grained" con permiso <em>Contents: Read and write</em> solo para este repositorio. Ver README.</span></div>
-    <label class="check" id="campo-recordar"><input type="checkbox" id="l-recordar"> Recordar en este equipo</label>
-    <p class="adm-error oculto" id="login-error" role="alert"></p>
-    <button class="btn btn-verde" type="submit" id="btn-login">Ingresar</button>
-  </form>
-</main>
+<section class="cifras" aria-label="Bosque Vivo en cifras">
+  <div class="contenedor">
+    <div class="cifra"><b id="n-especies">+30 especies</b><span>nativas de la zona, con el ciprés como insignia</span></div>
+    <div class="cifra"><b>8–16 sem.</b><span>de aclimatación antes de cada entrega</span></div>
+    <div class="cifra"><b>0 químicos</b><span>sustrato vivo con compost propio</span></div>
+    <div class="cifra"><b>Riego solar</b><span>microaspersión y agua lluvia</span></div>
+  </div>
+</section>
 
-<!-- Panel -->
-<div class="adm-panel oculto" id="vista-panel">
-  <nav class="adm-tabs" aria-label="Secciones del panel">
-    <button type="button" class="adm-tab" data-tab="especies" aria-selected="true">Especies</button>
-    <button type="button" class="adm-tab" data-tab="ejemplares" aria-selected="false">Ejemplares y QR</button>
-  </nav>
-
-  <!-- Especies -->
-  <section id="tab-especies" class="adm-seccion">
-    <div class="adm-barra">
-      <div>
-        <h1 class="adm-titulo">Especies del catálogo</h1>
-        <p class="muted small" id="esp-conteo"></p>
+<section class="seccion" id="cipres">
+  <div class="contenedor duo">
+    <div>
+      <img class="foto-grande" src="/cipreses-macetas.jpg" alt="Plantas de ciprés de la cordillera en macetas en el vivero Bosque Vivo">
+      <p class="pie-foto">Cipreses de la cordillera propagados en nuestro vivero.</p>
+    </div>
+    <div>
+      <p class="etiqueta-sup">Nuestro árbol insignia</p>
+      <h2 class="titulo-sec" style="margin-bottom:6px">Ciprés de la cordillera</h2>
+      <p class="muted" style="margin-bottom:24px"><em>Austrocedrus chilensis</em> · lahuán · len</p>
+      <p class="lead" style="margin-bottom:16px">Una conífera endémica de Chile y Argentina, siempre verde y de copa piramidal. Los incendios y el despeje de terrenos han reducido sus bosques; en Cochamó todavía forma renovales sobre suelos rocosos.</p>
+      <p class="lead">Por eso es el corazón de Bosque Vivo: cada ciprés que propagamos y entregamos es un árbol más para su recuperación.</p>
+      <dl class="datos">
+        <div class="dato"><dt style="color:#9A5A2A">VU</dt><dd>Vulnerable de O'Higgins al norte</dd></div>
+        <div class="dato"><dt style="color:#4E6E37">NT</dt><dd>Casi amenazado del Maule al sur</dd></div>
+        <div class="dato"><dt>~6%</dt><dd>de sus bosques está protegido</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="btn btn-verde" data-wa="Hola, quiero reservar un ciprés de la cordillera" href="/#contacto">Reservar un ciprés</a>
+        <a class="btn btn-borde" href="/especie/cipres-de-la-cordillera">Ver su ficha</a>
       </div>
-      <div class="adm-barra-acc">
-        <label class="sr-only" for="esp-buscar">Buscar especie</label>
-        <input class="buscador" id="esp-buscar" type="search" placeholder="Buscar…">
-        <button type="button" class="btn btn-verde" id="esp-nueva">+ Nueva especie</button>
+      <p class="small muted" style="margin-top:16px">Fuente: Reglamento de Clasificación de Especies, Ministerio del Medio Ambiente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion fondo-blanco" id="catalogo">
+  <div class="contenedor">
+    <div class="cabecera-sec">
+      <h2 class="titulo-sec">Árboles nativos para tu jardín, terraza o parcela</h2>
+      <p class="muted">Especies del bosque de Cochamó en maceta reciclable, con su ficha QR y guía de cuidados.</p>
+    </div>
+    <div class="grilla" id="destacadas" aria-live="polite"></div>
+    <p style="margin-top:32px"><a class="btn btn-verde" href="/catalogo">Ver el catálogo completo</a></p>
+  </div>
+</section>
+
+<section class="seccion" id="proceso">
+  <div class="contenedor">
+    <p class="etiqueta-sup">Hecho a mano en Cochamó</p>
+    <h2 class="titulo-sec" style="margin-bottom:48px">Del semillero a tu jardín</h2>
+    <div class="tres">
+      <figure><img src="/germinacion.jpg" alt="Semillas germinando en macetas recicladas" loading="lazy"><figcaption><strong>1. Germinamos</strong>Semillas y esquejes de plantas madre sanas, en envases reutilizados.</figcaption></figure>
+      <figure><img src="/preparando-sustrato.jpg" alt="Preparación de sustrato con compost propio" loading="lazy"><figcaption><strong>2. Preparamos el sustrato</strong>Mezcla viva con compost y humus de nuestro propio vivero.</figcaption></figure>
+      <figure><img src="/vivero-cerco.jpg" alt="Árboles nativos aclimatándose al aire libre" loading="lazy"><figcaption><strong>3. Aclimatamos</strong>Entre 8 y 16 semanas al clima del sur, para que lleguen fuertes a tu casa.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seccion oscura" id="qr">
+  <div class="contenedor duo">
+    <div>
+      <p class="etiqueta-sup">Ficha QR</p>
+      <h2 class="titulo-sec">Escanea tu árbol y sabrás cómo cuidarlo</h2>
+      <p class="lead" style="margin-bottom:28px">Cada planta lleva un código QR que abre su ficha en este sitio: riego, luz, sustrato, manejo, sus propiedades y su valor medicinal tradicional.</p>
+      <ol class="pasos">
+        <li>Escanea el código de la etiqueta</li>
+        <li>Revisa los cuidados y usos de tu especie</li>
+        <li>Registra tu árbol y suma puntos en la comunidad</li>
+      </ol>
+      <a class="btn btn-blanco" href="/especie/cipres-de-la-cordillera">Ver una ficha de ejemplo</a>
+    </div>
+    <div>
+      <div class="telefono" aria-hidden="true">
+        <div class="telefono-cab"><span class="chip chip-cobre">Especie amenazada</span><b>Ciprés de la cordillera</b><span class="small" style="color:#C9D8BF">Ejemplar BV-0001</span></div>
+        <ul>
+          <li><strong>Luz:</strong> pleno sol o semisombra</li>
+          <li><strong>Riego:</strong> moderado, sin encharcar</li>
+          <li><strong>Sustrato:</strong> suelto y con buen drenaje</li>
+          <li><strong>Manejo:</strong> sin poda de formación</li>
+        </ul>
       </div>
     </div>
-    <div class="adm-tabla-caja">
-      <table class="adm-tabla">
-        <thead><tr><th>Especie</th><th>Tipo</th><th>Estado</th><th>Precio</th><th>Orden</th><th><span class="sr-only">Acciones</span></th></tr></thead>
-        <tbody id="esp-filas"></tbody>
-      </table>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor dos-tarjetas">
+    <div class="caja">
+      <h2>Comunidad Bosque Vivo</h2>
+      <p class="muted">Suma puntos por tus compras, por devolver macetas y por participar en talleres. Canjéalos por plantines, sustratos o abonos.</p>
+      <ul><li>Talleres de propagación y reforestación</li><li>Intercambio seguro de esquejes</li><li>Recordatorios de cuidado por temporada</li></ul>
     </div>
-  </section>
-
-  <!-- Ejemplares -->
-  <section id="tab-ejemplares" class="adm-seccion oculto">
-    <div class="adm-barra">
-      <div>
-        <h1 class="adm-titulo">Ejemplares y códigos QR</h1>
-        <p class="muted small">Cada ejemplar tiene un código único (BV-0001…) y un QR que abre su ficha.</p>
-      </div>
-      <button type="button" class="btn btn-borde" id="ej-imprimir">Imprimir etiquetas seleccionadas</button>
+    <div class="caja caja-suave">
+      <h2>Hoteles, cafés y restaurantes</h2>
+      <p class="muted" style="margin-bottom:24px">Ambienta tu espacio con árboles nativos del sur, con factura, instalación y garantía de reposición por 45 días. Tus visitas escanean el QR y conocen la historia de cada especie.</p>
+      <a class="btn btn-cobre" data-wa="Hola, quiero cotizar árboles nativos para mi negocio" href="/#contacto">Pedir cotización</a>
     </div>
+  </div>
+</section>
 
-    <form class="caja adm-lote" id="form-lote">
-      <h2 style="font-size:20px">Registrar nuevos ejemplares</h2>
-      <div class="adm-grid-4">
-        <div class="campo"><label for="lote-especie">Especie</label><select id="lote-especie" required></select></div>
-        <div class="campo"><label for="lote-cant">Cantidad</label><input id="lote-cant" type="number" min="1" max="200" value="1" required></div>
-        <div class="campo"><label for="lote-fecha">Fecha de propagación</label><input id="lote-fecha" type="date"></div>
-        <div class="campo"><label for="lote-estado">Estado</label><select id="lote-estado"><option>En vivero</option><option>Reservado</option><option>Vendido</option><option>Plantado</option></select></div>
-      </div>
-      <button class="btn btn-verde" type="submit">Crear ejemplares</button>
-    </form>
-
-    <div class="adm-barra" style="margin-top:28px">
-      <label class="check"><input type="checkbox" id="ej-todos"> Seleccionar todos</label>
-      <div class="adm-barra-acc">
-        <label class="sr-only" for="ej-filtro">Filtrar por especie</label>
-        <select class="buscador" id="ej-filtro" style="flex:0 1 280px"></select>
-      </div>
+<footer class="pie" id="contacto">
+  <div class="contenedor">
+    <div class="cta">
+      <h2>Planta un ciprés con nosotros</h2>
+      <p>Visítanos en el vivero o escríbenos para reservar tu árbol, pedir una cotización o sumarte a un taller.</p>
+      <a class="btn btn-blanco" data-wa="Hola Bosque Vivo" href="#contacto">Escríbenos por WhatsApp</a>
     </div>
-    <div class="adm-tabla-caja">
-      <table class="adm-tabla">
-        <thead><tr><th><span class="sr-only">Seleccionar</span></th><th>QR</th><th>Código</th><th>Especie</th><th>Propagado</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
-        <tbody id="ej-filas"></tbody>
-      </table>
+    <div class="info">
+      <p><strong>Dirección</strong><br>Segundo Corral S/N, comuna de Cochamó<br>Región de Los Lagos</p>
+      <p><strong>Contacto</strong><br><a data-ig href="#">Instagram</a><br><a data-mail href="#">Correo</a></p>
+      <p><a href="/catalogo">Catálogo de especies</a></p>
     </div>
-  </section>
-</div>
+  </div>
+  <p class="copy">© <span id="anio">2026</span> Vivero Bosque Vivo · Propagamos bosque nativo en Cochamó</p>
+</footer>
 
-<!-- Editor de especie -->
-<dialog class="adm-dialogo" id="dlg-especie" aria-labelledby="dlg-titulo">
-  <form id="form-especie" method="dialog" novalidate>
-    <div class="adm-dlg-cab">
-      <h2 id="dlg-titulo" style="font-size:24px">Especie</h2>
-      <button type="button" class="btn btn-sm btn-borde" data-cerrar>Cerrar</button>
-    </div>
-    <div class="adm-dlg-cuerpo">
-      <div class="adm-grid-2">
-        <div class="campo"><label for="f-nombre">Nombre común *</label><input id="f-nombre" name="nombre" required maxlength="120"></div>
-        <div class="campo"><label for="f-slug">Identificador (URL) *</label><input id="f-slug" name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80"><span class="ayuda">Minúsculas y guiones. Ej: cipres-de-la-cordillera</span></div>
-        <div class="campo"><label for="f-cientifico">Nombre científico</label><input id="f-cientifico" name="cientifico" maxlength="120"></div>
-        <div class="campo"><label for="f-alt">Otros nombres</label><input id="f-alt" name="nombre_alt" maxlength="120"></div>
-        <div class="campo"><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo"><option>Árbol</option><option>Arbusto</option><option>Helecho</option><option>Otra</option></select></div>
-        <div class="campo"><label for="f-cons">Estado de conservación</label><input id="f-cons" name="estado_conservacion" maxlength="160" placeholder="Ej: Vulnerable"></div>
-        <div class="campo"><label for="f-precio">Precio (CLP)</label><input id="f-precio" name="precio" type="number" min="0" step="10"></div>
-        <div class="campo"><label for="f-orden">Orden en el catálogo</label><input id="f-orden" name="orden" type="number" value="100"></div>
-      </div>
-      <div class="adm-checks">
-        <label class="check"><input type="checkbox" name="disponible"> Disponible para la venta</label>
-        <label class="check"><input type="checkbox" name="destacada"> Especie insignia (destacada)</label>
-        <label class="check"><input type="checkbox" name="medicinal"> Uso medicinal tradicional</label>
-      </div>
-
-      <div class="campo"><label for="f-desc">Descripción</label><textarea id="f-desc" name="descripcion" maxlength="1200"></textarea></div>
-
-      <fieldset class="adm-fs"><legend>Foto</legend>
-        <div class="adm-foto">
-          <div class="adm-foto-prev" id="foto-prev"></div>
-          <div class="campo" style="flex:1">
-            <label for="f-foto-archivo">Subir imagen (JPG, PNG o WebP, máx. 3 MB)</label>
-            <input id="f-foto-archivo" type="file" accept="image/jpeg,image/png,image/webp">
-            <label for="f-foto">o URL de la imagen</label>
-            <input id="f-foto" name="foto" maxlength="500" placeholder="/assets/img/… o https://…">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="adm-fs"><legend>Cuidados</legend>
-        <div class="adm-grid-2">
-          <div class="campo"><label for="f-luz">Luz</label><textarea id="f-luz" name="luz" maxlength="400"></textarea></div>
-          <div class="campo"><label for="f-riego">Riego</label><textarea id="f-riego" name="riego" maxlength="400"></textarea></div>
-          <div class="campo"><label for="f-sustrato">Sustrato</label><textarea id="f-sustrato" name="sustrato" maxlength="400"></textarea></div>
-          <div class="campo"><label for="f-manejo">Manejo y poda</label><textarea id="f-manejo" name="manejo" maxlength="400"></textarea></div>
-          <div class="campo"><label for="f-clima">Clima</label><textarea id="f-clima" name="clima" maxlength="400"></textarea></div>
-        </div>
-      </fieldset>
-
-      <fieldset class="adm-fs"><legend>Propiedades y usos</legend>
-        <div class="campo"><label for="f-usos">Usos y propiedades (uno por línea)</label><textarea id="f-usos" name="usos" maxlength="2000"></textarea></div>
-        <div class="adm-grid-2">
-          <div class="campo"><label for="f-prep">Preparación tradicional</label><textarea id="f-prep" name="preparacion" maxlength="600"></textarea></div>
-          <div class="campo"><label for="f-prec">Precauciones</label><textarea id="f-prec" name="precaucion" maxlength="600"></textarea></div>
-        </div>
-      </fieldset>
-      <p class="adm-error oculto" id="esp-error" role="alert"></p>
-    </div>
-    <div class="adm-dlg-pie">
-      <button type="button" class="btn btn-peligro" id="esp-borrar">Eliminar</button>
-      <span style="flex:1"></span>
-      <a class="btn btn-borde" id="esp-ver" target="_blank" rel="noopener">Ver ficha</a>
-      <button type="submit" class="btn btn-verde" id="esp-guardar">Guardar</button>
-    </div>
-  </form>
-</dialog>
-
-<div class="adm-aviso oculto" id="aviso" role="status"></div>
-
-<!-- Etiquetas para imprimir -->
-<div id="etiquetas" class="etiquetas" aria-hidden="true"></div>
-
-<script src="/assets/vendor/qrcode.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/api.js"></script>
-<script src="/admin/admin.js"></script>
+<script src="/config.js"></script>
+<script src="/api.js"></script>
+<script src="/inicio.js"></script>
 </body>
 </html>

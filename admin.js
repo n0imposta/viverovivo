@@ -179,7 +179,7 @@
   }
   async function cargar() {
     const leer = local ? leerLocal : leerJSON;
-    const [p, e] = await Promise.all([leer('data/plantas.json'), leer('data/ejemplares.json')]);
+    const [p, e] = await Promise.all([leer('plantas.json'), leer('ejemplares.json')]);
     especies = p.datos; ejemplares = e.datos;
     sha = { plantas: p.sha, ejemplares: e.sha };
     let borrador = null;
@@ -216,8 +216,8 @@
         aviso('¡Guardado! Los cambios ya se ven en el sitio.');
         return;
       }
-      sha.plantas = await escribir('data/plantas.json', textoAb64(JSON.stringify(especies, null, 1) + '\n'), 'Panel: actualiza catálogo de especies', sha.plantas);
-      sha.ejemplares = await escribir('data/ejemplares.json', textoAb64(JSON.stringify(ejemplares, null, 1) + '\n'), 'Panel: actualiza ejemplares', sha.ejemplares);
+      sha.plantas = await escribir('plantas.json', textoAb64(JSON.stringify(especies, null, 1) + '\n'), 'Panel: actualiza catálogo de especies', sha.plantas);
+      sha.ejemplares = await escribir('ejemplares.json', textoAb64(JSON.stringify(ejemplares, null, 1) + '\n'), 'Panel: actualiza ejemplares', sha.ejemplares);
       marcarPendiente(false);
       aviso('¡Publicado! El sitio se actualiza en menos de un minuto.');
     } catch (e) {
@@ -323,8 +323,8 @@
     }
     try {
       const bytes = new Uint8Array(await archivo.arrayBuffer());
-      await escribir('assets/img/fotos/' + nombre, bytesAb64(bytes), 'Panel: sube foto ' + nombre, null);
-      form.foto.value = '/assets/img/fotos/' + nombre;
+      await escribir('fotos/' + nombre, bytesAb64(bytes), 'Panel: sube foto ' + nombre, null);
+      form.foto.value = '/fotos/' + nombre;
       fotoLocal = URL.createObjectURL(archivo);
       previewFoto();
       aviso('Foto subida. Se verá en el sitio después de publicar y desplegar.');
