@@ -44,6 +44,7 @@
   <nav class="adm-tabs" aria-label="Secciones del panel">
     <button type="button" class="adm-tab" data-tab="especies" aria-selected="true">Especies</button>
     <button type="button" class="adm-tab" data-tab="ejemplares" aria-selected="false">Ejemplares y QR</button>
+    <button type="button" class="adm-tab" data-tab="reportes" aria-selected="false">Reportes <span class="estado oculto" id="rep-num"></span></button>
   </nav>
 
   <!-- Especies -->
@@ -102,6 +103,17 @@
       </table>
     </div>
   </section>
+  <!-- Reportes de la comunidad -->
+  <section id="tab-reportes" class="adm-seccion oculto">
+    <div class="adm-barra">
+      <div>
+        <h1 class="adm-titulo">Reportes de la comunidad</h1>
+        <p class="muted small" id="rep-ayuda">Los custodios cuentan cómo crecen sus árboles desde la ficha QR. Aprueba los que quieras publicar en la historia del árbol.</p>
+      </div>
+      <button type="button" class="btn btn-borde" id="rep-recargar">Actualizar</button>
+    </div>
+    <div id="rep-lista" class="rep-lista"></div>
+  </section>
 </div>
 
 <!-- Editor de especie -->
@@ -138,7 +150,22 @@
             <input id="f-foto-archivo" type="file" accept="image/jpeg,image/png,image/webp">
             <label for="f-foto">o URL de la imagen</label>
             <input id="f-foto" name="foto" maxlength="500" placeholder="/… o https://…">
+            <label for="f-credito">Crédito de la foto</label>
+            <input id="f-credito" name="foto_credito" maxlength="200" placeholder="Foto: autor · licencia">
+            <input id="f-enlace" name="foto_enlace" type="hidden">
+            <button type="button" class="btn btn-sm btn-borde" id="buscar-wiki" style="align-self:flex-start;margin-top:6px">Buscar foto referencial en Wikimedia</button>
           </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="adm-fs"><legend>Sobre la especie</legend>
+        <div class="adm-grid-2">
+          <div class="campo"><label for="f-origen">Origen y distribución</label><textarea id="f-origen" name="origen" maxlength="600"></textarea></div>
+          <div class="campo"><label for="f-altura">Tamaño adulto</label><textarea id="f-altura" name="altura" maxlength="200"></textarea></div>
+          <div class="campo"><label for="f-crec">Crecimiento</label><textarea id="f-crec" name="crecimiento" maxlength="200"></textarea></div>
+          <div class="campo"><label for="f-flor">Flores y frutos</label><textarea id="f-flor" name="floracion" maxlength="400"></textarea></div>
+          <div class="campo"><label for="f-fauna">Valor para el ecosistema</label><textarea id="f-fauna" name="fauna" maxlength="400"></textarea></div>
+          <div class="campo"><label for="f-curio">¿Sabías que…?</label><textarea id="f-curio" name="curiosidad" maxlength="400"></textarea></div>
         </div>
       </fieldset>
 
@@ -166,6 +193,44 @@
       <span style="flex:1"></span>
       <a class="btn btn-borde" id="esp-ver" target="_blank" rel="noopener">Ver ficha</a>
       <button type="submit" class="btn btn-verde" id="esp-guardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+
+<!-- Seguimiento de un ejemplar -->
+<dialog class="adm-dialogo" id="dlg-seg" aria-labelledby="seg-titulo">
+  <form id="form-seg" method="dialog" novalidate>
+    <div class="adm-dlg-cab">
+      <h2 id="seg-titulo" style="font-size:24px">Seguimiento</h2>
+      <button type="button" class="btn btn-sm btn-borde" data-cerrar>Cerrar</button>
+    </div>
+    <div class="adm-dlg-cuerpo">
+      <div class="adm-grid-4">
+        <div class="campo"><label for="s-custodio">Custodio (nombre público)</label><input id="s-custodio" maxlength="60" placeholder="Ej: Familia Pérez"></div>
+        <div class="campo"><label for="s-ubic">Dónde crece</label><input id="s-ubic" maxlength="120" placeholder="Ej: Cochamó, sector Puelo"></div>
+        <div class="campo"><label for="s-entrega">Fecha de entrega</label><input id="s-entrega" type="date"></div>
+        <div class="campo"><label for="s-prop">Fecha de propagación</label><input id="s-prop" type="date"></div>
+      </div>
+      <p class="small muted">Estos datos se ven en la ficha pública del QR. No escribas direcciones exactas, teléfonos ni datos personales.</p>
+      <fieldset class="adm-fs"><legend>Nuevo registro en la historia</legend>
+        <div class="adm-grid-4">
+          <div class="campo"><label for="n-fecha">Fecha</label><input id="n-fecha" type="date"></div>
+          <div class="campo"><label for="n-titulo">Título</label><input id="n-titulo" maxlength="120" placeholder="Ej: Trasplante a tierra"></div>
+          <div class="campo"><label for="n-altura">Altura (cm)</label><input id="n-altura" type="number" min="0" max="5000"></div>
+          <div class="campo"><label for="n-salud">Salud</label><select id="n-salud"><option value="">—</option><option>Excelente</option><option>Buena</option><option>Regular</option><option>Mala</option></select></div>
+        </div>
+        <div class="campo"><label for="n-texto">Nota</label><textarea id="n-texto" maxlength="800"></textarea></div>
+        <div class="campo"><label for="n-foto-archivo">Foto (opcional, máx. 3 MB)</label><input id="n-foto-archivo" type="file" accept="image/jpeg,image/png,image/webp"><input id="n-foto" type="hidden"><span class="ayuda" id="n-foto-estado"></span></div>
+        <button type="button" class="btn btn-verde" id="n-agregar" style="align-self:flex-start">Agregar a la historia</button>
+      </fieldset>
+      <h3 style="font-size:18px">Historia registrada</h3>
+      <div id="seg-lista"></div>
+    </div>
+    <div class="adm-dlg-pie">
+      <a class="btn btn-borde" id="seg-ver" target="_blank" rel="noopener">Ver ficha pública</a>
+      <span style="flex:1"></span>
+      <button type="submit" class="btn btn-verde">Guardar seguimiento</button>
     </div>
   </form>
 </dialog>

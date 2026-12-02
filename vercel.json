@@ -4,11 +4,11 @@
   "rewrites": [
     {
       "source": "/especie/:slug",
-      "destination": "/planta.html"
+      "destination": "/planta"
     },
     {
       "source": "/arbol/:codigo",
-      "destination": "/planta.html"
+      "destination": "/planta"
     }
   ],
   "headers": [
@@ -17,7 +17,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://api.github.com https://es.wikipedia.org https://en.wikipedia.org https://commons.wikimedia.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
         },
         {
           "key": "X-Content-Type-Options",

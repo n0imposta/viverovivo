@@ -188,6 +188,7 @@
       especies = borrador.especies; ejemplares = borrador.ejemplares; marcarPendiente(true);
     } else marcarPendiente(false);
     refrescar();
+    cargarReportes();
   }
 
   function ordenar() { especies.sort((a, b) => ((a.orden || 0) - (b.orden || 0)) || a.nombre.localeCompare(b.nombre, 'es')); }
@@ -241,6 +242,8 @@
     document.querySelectorAll('.adm-tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
     $('tab-especies').classList.toggle('oculto', t.dataset.tab !== 'especies');
     $('tab-ejemplares').classList.toggle('oculto', t.dataset.tab !== 'ejemplares');
+    $('tab-reportes').classList.toggle('oculto', t.dataset.tab !== 'reportes');
+    if (t.dataset.tab === 'reportes') cargarReportes();
   }));
 
   // ---------- Especies ----------
@@ -266,7 +269,7 @@
 
   const form = $('form-especie');
   const dlg = $('dlg-especie');
-  const CAMPOS_TEXTO = ['nombre', 'slug', 'cientifico', 'nombre_alt', 'tipo', 'estado_conservacion', 'descripcion', 'foto', 'luz', 'riego', 'sustrato', 'manejo', 'clima', 'preparacion', 'precaucion'];
+  const CAMPOS_TEXTO = ['nombre', 'slug', 'cientifico', 'nombre_alt', 'tipo', 'estado_conservacion', 'descripcion', 'foto', 'foto_credito', 'foto_enlace', 'origen', 'altura', 'crecimiento', 'floracion', 'fauna', 'curiosidad', 'luz', 'riego', 'sustrato', 'manejo', 'clima', 'preparacion', 'precaucion'];
   const CAMPOS_BOOL = ['disponible', 'destacada', 'medicinal'];
   let fotoLocal = null; // vista previa de una foto recién subida (aún no desplegada)
 
@@ -303,32 +306,47 @@
   form.foto.addEventListener('input', () => { fotoLocal = null; previewFoto(); });
   dlg.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', () => dlg.close()));
 
+  // Sube una foto (al PC en modo local, o al repositorio de GitHub) y devuelve su URL pública
+  async function subirFoto(archivo, base) {
+    const tipos = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+    if (!tipos[archivo.type]) throw new Error('Formato no permitido. Usa JPG, PNG o WebP.');
+    if (archivo.size > 3 * 1024 * 1024) throw new Error('La imagen supera 3 MB. Redúcela antes de subirla.');
+    const nombreBase = slugify(base || 'foto') || 'foto';
+    if (local) {
+      const r = await fetch('/api/foto', { method: 'POST', headers: { 'Content-Type': archivo.type, 'X-Nombre': nombreBase }, body: archivo });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
+      return d.url;
+    }
+    const nombre = nombreBase + '-' + Date.now() + '.' + tipos[archivo.type];
+    await escribir('fotos/' + nombre, bytesAb64(new Uint8Array(await archivo.arrayBuffer())), 'Panel: sube foto ' + nombre, null);
+    return '/fotos/' + nombre;
+  }
+
   $('f-foto-archivo').addEventListener('change', async (ev) => {
     const archivo = ev.target.files[0];
     if (!archivo) return;
-    const tipos = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-    if (!tipos[archivo.type]) return aviso('Formato no permitido. Usa JPG, PNG o WebP.', true);
-    if (archivo.size > 3 * 1024 * 1024) return aviso('La imagen supera 3 MB. Redúcela antes de subirla.', true);
-    const nombre = (slugify(form.nombre.value || 'especie') || 'especie') + '-' + Date.now() + '.' + tipos[archivo.type];
     aviso('Subiendo foto…');
-    if (local) {
-      try {
-        const r = await fetch('/api/foto', { method: 'POST', headers: { 'Content-Type': archivo.type, 'X-Nombre': slugify(form.nombre.value || 'especie') }, body: archivo });
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
-        form.foto.value = d.url; fotoLocal = null; previewFoto();
-        aviso('Foto subida. Recuerda guardar la especie y publicar.');
-      } catch (e) { aviso('No se pudo subir la foto: ' + e.message, true); }
-      return;
-    }
     try {
-      const bytes = new Uint8Array(await archivo.arrayBuffer());
-      await escribir('fotos/' + nombre, bytesAb64(bytes), 'Panel: sube foto ' + nombre, null);
-      form.foto.value = '/fotos/' + nombre;
+      form.foto.value = await subirFoto(archivo, form.nombre.value || 'especie');
+      form.foto_credito.value = 'Foto: Vivero Bosque Vivo';
+      form.foto_enlace.value = '';
       fotoLocal = URL.createObjectURL(archivo);
       previewFoto();
-      aviso('Foto subida. Se verá en el sitio después de publicar y desplegar.');
+      aviso('Foto subida. Guarda la especie y publica los cambios.');
     } catch (e) { aviso('No se pudo subir la foto: ' + e.message, true); }
+  });
+
+  $('buscar-wiki').addEventListener('click', async () => {
+    const cientifico = form.cientifico.value.trim();
+    if (!cientifico) return aviso('Escribe primero el nombre científico.', true);
+    try { localStorage.removeItem('bv_wiki_' + cientifico.split(/\s+/).slice(0, 2).join(' ')); } catch (e) { /* */ }
+    aviso('Buscando en Wikimedia Commons…');
+    const f = await BV.fotoWiki(cientifico);
+    if (!f) return aviso('No se encontró una foto libre para ' + cientifico + '.', true);
+    form.foto.value = f.foto; form.foto_credito.value = f.foto_credito; form.foto_enlace.value = f.foto_enlace || '';
+    fotoLocal = null; previewFoto();
+    aviso('Foto encontrada. Revisa que corresponda a la especie y guarda.');
   });
 
   form.addEventListener('submit', (ev) => {
@@ -341,6 +359,7 @@
     datos.orden = parseInt(form.orden.value, 10) || 100;
     datos.usos = form.usos.value.split('\n').map((s) => s.trim()).filter(Boolean);
     datos.foto = datos.foto ? (BV.urlSegura(datos.foto) || null) : null;
+    datos.foto_enlace = BV.urlSegura(datos.foto_enlace) || '';
     const fallo = (m) => { err.textContent = m; err.classList.remove('oculto'); };
     if (!datos.nombre) return fallo('El nombre es obligatorio.');
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(datos.slug)) return fallo('El identificador solo admite minúsculas, números y guiones.');
@@ -390,6 +409,7 @@
       '<td><label class="sr-only" for="est-' + esc(e.codigo) + '">Estado</label><select class="buscador" style="min-height:38px;flex:none" id="est-' + esc(e.codigo) + '" data-estado="' + esc(e.codigo) + '">' +
         ESTADOS.map((s) => '<option' + (s === e.estado ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></td>' +
       '<td><div class="adm-acc"><a class="btn btn-sm btn-borde" href="/arbol/' + encodeURIComponent(e.codigo) + '" target="_blank" rel="noopener">Ficha</a>' +
+      '<button type="button" class="btn btn-sm btn-verde" data-seg="' + esc(e.codigo) + '">Seguimiento' + ((e.seguimiento || []).length ? ' (' + e.seguimiento.length + ')' : '') + '</button>' +
       '<button type="button" class="btn btn-sm btn-borde" data-png="' + esc(e.codigo) + '">Descargar QR</button></div></td></tr>').join('') ||
       '<tr><td colspan="7" class="muted">Aún no hay ejemplares registrados.</td></tr>';
   }
@@ -404,6 +424,8 @@
   });
 
   $('ej-filas').addEventListener('click', (ev) => {
+    const s = ev.target.closest('[data-seg]');
+    if (s) return abrirSeguimiento(s.dataset.seg);
     const b = ev.target.closest('[data-png]');
     if (!b) return;
     const a = document.createElement('a');
@@ -421,7 +443,7 @@
     const nuevos = [];
     for (let i = 1; i <= cant; i++) {
       nuevos.push({ codigo: 'BV-' + String(max + i).padStart(4, '0'), especie_slug: slug,
-        fecha_propagacion: $('lote-fecha').value || null, estado: $('lote-estado').value, notas: '' });
+        fecha_propagacion: $('lote-fecha').value || null, estado: $('lote-estado').value, custodio: '', ubicacion: '', fecha_entrega: null, seguimiento: [] });
     }
     ejemplares.push(...nuevos);
     marcarPendiente(true);
@@ -443,6 +465,160 @@
     window.print();
   });
   window.addEventListener('afterprint', () => document.body.classList.remove('imprimiendo'));
+
+  // ---------- Seguimiento de un ejemplar ----------
+  const dlgSeg = $('dlg-seg');
+  let ejSeg = null;
+  let segTemp = [];
+  dlgSeg.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', () => dlgSeg.close()));
+
+  function pintarSeg() {
+    const lista = segTemp.slice().sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+    $('seg-lista').innerHTML = lista.length ? lista.map((s) => {
+      const i = segTemp.indexOf(s);
+      const foto = BV.urlSegura(s.foto);
+      return '<div class="seg-item"><div>' + '<strong>' + esc(BV.fecha(s.fecha) || 'Sin fecha') + ' · ' + esc(s.titulo || 'Registro') + '</strong>' +
+        (s.autor === 'comunidad' ? ' <span class="estado" style="background:#F6E7DA;color:#8A4F22">Comunidad</span>' : '') +
+        '<div class="muted">' + [s.altura_cm ? esc(s.altura_cm) + ' cm' : '', s.salud ? 'Salud: ' + esc(s.salud) : ''].filter(Boolean).join(' · ') + '</div>' +
+        (s.texto ? '<div>' + esc(s.texto) + '</div>' : '') + '</div>' +
+        '<div class="adm-acc">' + (foto ? '<img src="' + esc(foto) + '" alt="">' : '') +
+        '<button type="button" class="btn btn-sm btn-peligro" data-quitar="' + i + '">Quitar</button></div></div>';
+    }).join('') : '<p class="muted small">Sin registros todavía.</p>';
+  }
+
+  function abrirSeguimiento(codigo) {
+    ejSeg = ejemplares.find((x) => x.codigo === codigo);
+    if (!ejSeg) return;
+    segTemp = (ejSeg.seguimiento || []).map((s) => Object.assign({}, s));
+    $('seg-titulo').textContent = 'Seguimiento ' + ejSeg.codigo + ' · ' + nombreDe(ejSeg.especie_slug);
+    $('s-custodio').value = ejSeg.custodio || '';
+    $('s-ubic').value = ejSeg.ubicacion || '';
+    $('s-entrega').value = ejSeg.fecha_entrega || '';
+    $('s-prop').value = ejSeg.fecha_propagacion || '';
+    ['n-titulo', 'n-altura', 'n-texto', 'n-foto'].forEach((id) => { $(id).value = ''; });
+    $('n-salud').value = ''; $('n-fecha').value = new Date().toISOString().slice(0, 10);
+    $('n-foto-archivo').value = ''; $('n-foto-estado').textContent = '';
+    $('seg-ver').href = '/arbol/' + encodeURIComponent(ejSeg.codigo);
+    pintarSeg();
+    dlgSeg.showModal();
+  }
+
+  $('seg-lista').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-quitar]');
+    if (!b) return;
+    if (!confirm('¿Quitar este registro de la historia?')) return;
+    segTemp.splice(parseInt(b.dataset.quitar, 10), 1);
+    pintarSeg();
+  });
+
+  $('n-foto-archivo').addEventListener('change', async (ev) => {
+    const archivo = ev.target.files[0];
+    if (!archivo) return;
+    $('n-foto-estado').textContent = 'Subiendo foto…';
+    try {
+      $('n-foto').value = await subirFoto(archivo, (ejSeg && ejSeg.codigo) || 'arbol');
+      $('n-foto-estado').textContent = 'Foto lista.';
+    } catch (e) { $('n-foto-estado').textContent = ''; aviso('No se pudo subir la foto: ' + e.message, true); }
+  });
+
+  $('n-agregar').addEventListener('click', () => {
+    const r = {
+      fecha: $('n-fecha').value || new Date().toISOString().slice(0, 10), titulo: $('n-titulo').value.trim(),
+      altura_cm: $('n-altura').value ? Math.max(0, parseInt($('n-altura').value, 10) || 0) : null,
+      salud: $('n-salud').value, texto: $('n-texto').value.trim(), foto: $('n-foto').value || null, autor: 'vivero'
+    };
+    if (!r.titulo && !r.texto && !r.altura_cm && !r.foto) return aviso('Completa al menos el título, la nota, la altura o una foto.', true);
+    segTemp.push(r);
+    ['n-titulo', 'n-altura', 'n-texto', 'n-foto'].forEach((id) => { $(id).value = ''; });
+    $('n-salud').value = ''; $('n-foto-archivo').value = ''; $('n-foto-estado').textContent = '';
+    pintarSeg();
+  });
+
+  $('form-seg').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (!ejSeg) return;
+    ejSeg.custodio = $('s-custodio').value.trim();
+    ejSeg.ubicacion = $('s-ubic').value.trim();
+    ejSeg.fecha_entrega = $('s-entrega').value || null;
+    ejSeg.fecha_propagacion = $('s-prop').value || null;
+    ejSeg.seguimiento = segTemp;
+    delete ejSeg.notas;
+    dlgSeg.close();
+    marcarPendiente(true);
+    pintarEjemplares();
+    aviso('Seguimiento guardado. Pulsa "Publicar cambios" para que se vea en la ficha.');
+  });
+
+  // ---------- Reportes de la comunidad ----------
+  let reportes = [];
+  async function cargarReportes() {
+    const cont = $('rep-lista');
+    cont.innerHTML = '<p class="muted">Cargando…</p>';
+    try {
+      if (local) {
+        const r = await fetch('/api/reportes', { cache: 'no-store' });
+        if (!r.ok) throw new Error('Error ' + r.status);
+        reportes = (await r.json()).map((x) => ({ id: x.id, datos: x }));
+      } else {
+        const issues = await api('GET', '/issues?labels=reporte&state=open&per_page=100');
+        reportes = issues.map((i) => {
+          const m = String(i.body || '').match(/```json\s*([\s\S]*?)```/);
+          let datos = null;
+          try { datos = m ? JSON.parse(m[1]) : null; } catch (e) { /* */ }
+          return { id: i.number, datos };
+        }).filter((x) => x.datos && x.datos.codigo);
+      }
+      pintarReportes();
+    } catch (e) {
+      cont.innerHTML = '<p class="adm-error">No se pudieron cargar los reportes: ' + esc(e.status === 403 ? 'el token necesita el permiso "Issues: Read and write".' : e.message) + '</p>';
+    }
+  }
+  function pintarReportes() {
+    $('rep-num').textContent = reportes.length;
+    $('rep-num').classList.toggle('oculto', !reportes.length);
+    $('rep-lista').innerHTML = reportes.length ? reportes.map((r) => {
+      const d = r.datos;
+      return '<div class="rep"><div><p><strong>' + esc(d.codigo) + '</strong> · ' + esc(nombreDe((ejemplares.find((e) => e.codigo === d.codigo) || {}).especie_slug || '')) + '</p>' +
+        '<p class="muted small">' + esc(BV.fecha(d.fecha)) + ' · por ' + esc(d.alias) + [d.altura_cm ? ' · ' + esc(d.altura_cm) + ' cm' : '', d.salud ? ' · Salud: ' + esc(d.salud) : ''].join('') + '</p>' +
+        '<p style="margin-top:6px">' + esc(d.texto) + '</p></div>' +
+        '<div class="adm-acc"><button type="button" class="btn btn-sm btn-verde" data-aprobar="' + esc(r.id) + '">Aprobar y publicar</button>' +
+        '<button type="button" class="btn btn-sm btn-peligro" data-rechazar="' + esc(r.id) + '">Descartar</button></div></div>';
+    }).join('') : '<p class="vacio">No hay reportes pendientes.</p>';
+  }
+  $('rep-recargar').addEventListener('click', cargarReportes);
+  $('rep-lista').addEventListener('click', async (ev) => {
+    const ap = ev.target.closest('[data-aprobar]');
+    const re = ev.target.closest('[data-rechazar]');
+    const id = (ap || re) && (ap || re).dataset[ap ? 'aprobar' : 'rechazar'];
+    if (!id) return;
+    const rep = reportes.find((x) => String(x.id) === id);
+    if (!rep) return;
+    if (re && !confirm('¿Descartar este reporte?')) return;
+    ev.target.disabled = true;
+    try {
+      if (local) {
+        const r = await fetch('/api/reportes/resolver', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: rep.id, accion: ap ? 'aprobar' : 'rechazar' }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
+        if (ap) { const e = await leerLocal('ejemplares.json'); ejemplares = e.datos; pintarEjemplares(); }
+      } else {
+        if (ap) {
+          if (pendiente) throw new Error('Primero publica tus otros cambios pendientes.');
+          const e = ejemplares.find((x) => x.codigo === rep.datos.codigo);
+          if (!e) throw new Error('El ejemplar ' + rep.datos.codigo + ' ya no existe.');
+          e.seguimiento = Array.isArray(e.seguimiento) ? e.seguimiento : [];
+          e.seguimiento.push({ fecha: rep.datos.fecha, titulo: 'Reporte de ' + String(rep.datos.alias).slice(0, 40), texto: String(rep.datos.texto).slice(0, 600),
+            altura_cm: rep.datos.altura_cm || null, salud: rep.datos.salud || '', foto: null, autor: 'comunidad' });
+          sha.ejemplares = await escribir('ejemplares.json', textoAb64(JSON.stringify(ejemplares, null, 1) + '\n'), 'Panel: publica reporte de ' + rep.datos.codigo, sha.ejemplares);
+          pintarEjemplares();
+        }
+        await api('PATCH', '/issues/' + rep.id, { state: 'closed', state_reason: ap ? 'completed' : 'not_planned' });
+      }
+      reportes = reportes.filter((x) => x !== rep);
+      pintarReportes();
+      aviso(ap ? 'Reporte publicado en la ficha del árbol.' : 'Reporte descartado.');
+    } catch (e) { ev.target.disabled = false; aviso('No se pudo completar: ' + e.message, true); }
+  });
 
   iniciar();
 })();

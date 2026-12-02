@@ -10,20 +10,22 @@ const fsp = fs.promises;
 const path = require('path');
 const crypto = require('crypto');
 const readline = require('readline');
+const nucleo = require('./api/_nucleo.js');
 
 const RAIZ = __dirname;
 const PUERTO = parseInt(process.env.PORT || '8080', 10);
 const ARCHIVO_CLAVE = path.join(RAIZ, 'admin-clave.json');
 const DATOS = { plantas: path.join(RAIZ, 'plantas.json'), ejemplares: path.join(RAIZ, 'ejemplares.json') };
 const FOTOS = path.join(RAIZ, 'fotos');
-const PRIVADOS = new Set(['server.js', 'admin-clave.json', 'iniciar.bat', 'iniciar.ps1', 'README.md', 'vercel.json', '.vercelignore', 'url-publica.txt', '.gitignore', 'iniciar.bat']);
+const REPORTES = path.join(RAIZ, 'reportes.json');
+const PRIVADOS = new Set(['server.js', 'admin-clave.json', 'iniciar.bat', 'iniciar.ps1', 'README.md', 'vercel.json', '.vercelignore', 'url-publica.txt', '.gitignore', 'iniciar.bat', 'reportes.json']);
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8'
 };
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://api.github.com https://es.wikipedia.org https://en.wikipedia.org https://commons.wikimedia.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 
 // ---------- Contraseña ----------
 function hash(clave, sal) { return crypto.scryptSync(clave, sal, 64).toString('hex'); }
@@ -112,7 +114,9 @@ function validarEspecies(lista) {
       manejo: txt(p.manejo, 400), clima: txt(p.clima, 400),
       usos: Array.isArray(p.usos) ? p.usos.slice(0, 30).map((u) => txt(u, 300)) : [],
       medicinal: !!p.medicinal, preparacion: txt(p.preparacion, 600), precaucion: txt(p.precaucion, 600),
-      foto, orden: parseInt(p.orden, 10) || 100
+      foto, foto_credito: txt(p.foto_credito, 200), foto_enlace: /^https:\/\//.test(p.foto_enlace || '') ? txt(p.foto_enlace, 500) : '',
+      origen: txt(p.origen, 600), altura: txt(p.altura, 200), crecimiento: txt(p.crecimiento, 200), floracion: txt(p.floracion, 400),
+      fauna: txt(p.fauna, 400), curiosidad: txt(p.curiosidad, 400), orden: parseInt(p.orden, 10) || 100
     };
   });
 }
@@ -127,7 +131,15 @@ function validarEjemplares(lista, slugs) {
       codigo: e.codigo, especie_slug: e.especie_slug,
       fecha_propagacion: /^\d{4}-\d{2}-\d{2}$/.test(e.fecha_propagacion || '') ? e.fecha_propagacion : null,
       estado: ['En vivero', 'Reservado', 'Vendido', 'Plantado', 'Baja'].includes(e.estado) ? e.estado : 'En vivero',
-      notas: txt(e.notas, 500)
+      custodio: txt(e.custodio, 60), ubicacion: txt(e.ubicacion, 120),
+      fecha_entrega: /^\d{4}-\d{2}-\d{2}$/.test(e.fecha_entrega || '') ? e.fecha_entrega : null,
+      seguimiento: Array.isArray(e.seguimiento) ? e.seguimiento.slice(0, 500).map((s) => ({
+        fecha: /^\d{4}-\d{2}-\d{2}$/.test(s.fecha || '') ? s.fecha : null, titulo: txt(s.titulo, 120), texto: txt(s.texto, 800),
+        altura_cm: s.altura_cm == null || s.altura_cm === '' ? null : Math.max(0, parseInt(s.altura_cm, 10) || 0),
+        salud: nucleo.SALUDES.includes(s.salud) ? s.salud : '',
+        foto: s.foto && (/^\/(?!\/)[\w\-./]+$/.test(s.foto) || /^https:\/\//.test(s.foto)) ? txt(s.foto, 500) : null,
+        autor: s.autor === 'comunidad' ? 'comunidad' : 'vivero'
+      })) : []
     };
   });
 }
@@ -166,6 +178,59 @@ async function api(req, res, ruta) {
   if (ruta === '/api/logout' && req.method === 'POST') {
     sesiones.delete(cookie(req, 'bv_sesion'));
     return enviar(res, 200, { ok: true }, null, { 'Set-Cookie': 'bv_sesion=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' });
+  }
+
+  if (ruta === '/api/reporte' && req.method === 'POST') {
+    if (!nucleo.limitar('rep:' + ipDe(req), 5, 60 * 60 * 1000)) return enviar(res, 429, { error: 'Demasiados reportes. Intenta más tarde.' });
+    let cuerpo = null;
+    try { cuerpo = JSON.parse((await leerCuerpo(req, 8192)).toString('utf8')); } catch (e) { /* */ }
+    const v = nucleo.validarReporte(cuerpo);
+    if (v.trampa) return enviar(res, 200, { ok: true });
+    if (v.error) return enviar(res, 400, { error: v.error });
+    const ejs = JSON.parse(await fsp.readFile(DATOS.ejemplares, 'utf8').catch(() => '[]'));
+    if (!ejs.some((e) => e.codigo === v.ok.codigo)) return enviar(res, 404, { error: 'Ese árbol no está registrado.' });
+    const lista = JSON.parse(await fsp.readFile(REPORTES, 'utf8').catch(() => '[]'));
+    if (lista.length > 2000) return enviar(res, 503, { error: 'Hay demasiados reportes pendientes.' });
+    lista.push(Object.assign({ id: crypto.randomBytes(6).toString('hex') }, v.ok));
+    await escribirAtomico(REPORTES, JSON.stringify(lista, null, 1));
+    return enviar(res, 200, { ok: true });
+  }
+
+  if (ruta === '/api/chat' && req.method === 'POST') {
+    if (!process.env.ANTHROPIC_API_KEY) return enviar(res, 501, { error: 'Asistente IA no configurado' });
+    if (!nucleo.limitar('chat:' + ipDe(req), 20, 10 * 60 * 1000)) return enviar(res, 429, { error: 'Muchas preguntas seguidas. Espera unos minutos.' });
+    let cuerpo = null;
+    try { cuerpo = JSON.parse((await leerCuerpo(req, 16384)).toString('utf8')); } catch (e) { /* */ }
+    const mensaje = cuerpo && typeof cuerpo.mensaje === 'string' ? cuerpo.mensaje.trim() : '';
+    if (!mensaje || mensaje.length > 500) return enviar(res, 400, { error: 'Escribe una pregunta de hasta 500 caracteres.' });
+    try {
+      const plantas = JSON.parse(await fsp.readFile(DATOS.plantas, 'utf8'));
+      return enviar(res, 200, { respuesta: await nucleo.responderIA(plantas, mensaje, cuerpo.historial, process.env.ANTHROPIC_API_KEY) });
+    } catch (e) { return enviar(res, 502, { error: 'El asistente no está disponible en este momento.' }); }
+  }
+
+  if (!autenticado(req)) return enviar(res, 401, { error: 'Sesión no válida' });
+
+  if (ruta === '/api/reportes' && req.method === 'GET') {
+    return enviar(res, 200, JSON.parse(await fsp.readFile(REPORTES, 'utf8').catch(() => '[]')), null, { 'Cache-Control': 'no-store' });
+  }
+
+  if (ruta === '/api/reportes/resolver' && req.method === 'POST') {
+    let cuerpo = {};
+    try { cuerpo = JSON.parse((await leerCuerpo(req, 2048)).toString('utf8')); } catch (e) { /* */ }
+    const lista = JSON.parse(await fsp.readFile(REPORTES, 'utf8').catch(() => '[]'));
+    const r = lista.find((x) => x.id === cuerpo.id);
+    if (!r) return enviar(res, 404, { error: 'Reporte no encontrado' });
+    if (cuerpo.accion === 'aprobar') {
+      const ejs = JSON.parse(await fsp.readFile(DATOS.ejemplares, 'utf8'));
+      const e = ejs.find((x) => x.codigo === r.codigo);
+      if (!e) return enviar(res, 404, { error: 'El ejemplar ya no existe' });
+      e.seguimiento = Array.isArray(e.seguimiento) ? e.seguimiento : [];
+      e.seguimiento.push({ fecha: r.fecha, titulo: 'Reporte de ' + r.alias, texto: r.texto, altura_cm: r.altura_cm, salud: r.salud, autor: 'comunidad' });
+      await escribirAtomico(DATOS.ejemplares, JSON.stringify(ejs, null, 1) + '\n');
+    }
+    await escribirAtomico(REPORTES, JSON.stringify(lista.filter((x) => x !== r), null, 1));
+    return enviar(res, 200, { ok: true });
   }
 
   if (!autenticado(req)) return enviar(res, 401, { error: 'Sesión no válida' });
@@ -209,7 +274,7 @@ async function estatico(req, res, ruta) {
 
   const archivo = path.normalize(path.join(RAIZ, ruta));
   const rel = path.relative(RAIZ, archivo);
-  if (rel.startsWith('..') || path.isAbsolute(rel) || rel.split(path.sep).some((s) => s.startsWith('.')) || PRIVADOS.has(rel) || rel.endsWith('.tmp')) {
+  if (rel.startsWith('..') || path.isAbsolute(rel) || rel.split(path.sep).some((s) => s.startsWith('.')) || rel.split(path.sep)[0] === 'api' || PRIVADOS.has(rel) || rel.endsWith('.tmp')) {
     return no404(res);
   }
   try {

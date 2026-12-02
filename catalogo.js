@@ -23,6 +23,7 @@
     lista.innerHTML = res.length
       ? (destacada ? BV.tarjetaDestacada(destacada) : '') + resto.map(BV.tarjeta).join('')
       : '<p class="vacio" style="grid-column:1/-1">No hay especies con esos filtros.</p>';
+    BV.completarFotos(lista);
     conteo.textContent = res.length + (res.length === 1 ? ' especie' : ' especies');
   }
 

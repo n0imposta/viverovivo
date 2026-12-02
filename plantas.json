@@ -24,7 +24,15 @@
   "preparacion": "",
   "precaucion": "Esta especie no se usa como planta medicinal.",
   "foto": "/cipreses-macetas.jpg",
-  "orden": 1
+  "orden": 1,
+  "origen": "Endémico de Chile y Argentina. En Chile crece en la cordillera de los Andes y de la Costa, desde la Región de Valparaíso hasta Aysén; en Cochamó forma renovales sobre suelos rocosos del valle de Las Horquetas.",
+  "altura": "Hasta 20–25 m en estado adulto; en jardín suele quedarse en 8–15 m.",
+  "crecimiento": "Lento. Puede vivir varios siglos.",
+  "floracion": "Conífera: no tiene flores. Produce pequeños conos (piñas) leñosos de 1 cm.",
+  "fauna": "Sus bosques protegen suelos de laderas y dan refugio a aves como el chucao y el rayadito.",
+  "curiosidad": "Es la conífera del bosque andino-patagónico que crece más al norte, y puede vivir más de mil años.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "canelo",
@@ -49,7 +57,15 @@
   "preparacion": "Infusión suave de 2 a 3 hojas en una taza de agua caliente.",
   "precaucion": "No usar en embarazo, lactancia ni en niños sin indicación de un profesional de la salud.",
   "foto": null,
-  "orden": 2
+  "orden": 2,
+  "origen": "Nativo de Chile y Argentina, desde la Región de Coquimbo hasta el Cabo de Hornos, en ambientes húmedos.",
+  "altura": "Hasta 15–20 m.",
+  "crecimiento": "Moderado a rápido.",
+  "floracion": "Flores blancas y aromáticas en primavera; frutos en baya negro-violácea.",
+  "fauna": "Sus flores alimentan a insectos polinizadores y sus frutos a aves nativas.",
+  "curiosidad": "Es el árbol sagrado del pueblo mapuche (foye) y está presente en las ceremonias del machi.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "maqui",
@@ -75,7 +91,15 @@
   "preparacion": "Frutos frescos, en jugo o deshidratados.",
   "precaucion": "Si tomas medicamentos, consulta antes de usar sus hojas.",
   "foto": null,
-  "orden": 3
+  "orden": 3,
+  "origen": "Nativo de Chile y Argentina; crece desde la Región de Coquimbo hasta Aysén, en bordes de bosque y claros.",
+  "altura": "Arbusto o árbol pequeño de 3–5 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Flores pequeñas en primavera; frutos morado-negros comestibles en verano.",
+  "fauna": "Sus frutos son muy buscados por aves como el zorzal.",
+  "curiosidad": "Es pionero: coloniza rápido los claros del bosque después de un incendio o tala.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "arrayan",
@@ -101,7 +125,15 @@
   "preparacion": "Infusión de unas pocas hojas en agua caliente.",
   "precaucion": "No usar en embarazo, lactancia ni en niños sin indicación de un profesional de la salud.",
   "foto": null,
-  "orden": 4
+  "orden": 4,
+  "origen": "Nativo de Chile y Argentina, en bosques húmedos y orillas de ríos y lagos del centro-sur.",
+  "altura": "Hasta 10–15 m.",
+  "crecimiento": "Lento a moderado.",
+  "floracion": "Flores blancas en verano; bayas negras comestibles en otoño.",
+  "fauna": "Sus flores son muy visitadas por abejas y sus frutos por aves.",
+  "curiosidad": "Su corteza color canela se desprende en placas y deja manchas blancas.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "boldo",
@@ -126,7 +158,15 @@
   "preparacion": "Infusión de 1 a 2 hojas en una taza de agua caliente, después de comer.",
   "precaucion": "No usar en embarazo, lactancia ni en niños, ni por períodos prolongados.",
   "foto": null,
-  "orden": 5
+  "orden": 5,
+  "origen": "Endémico de Chile, entre las regiones de Coquimbo y Los Lagos, en el bosque esclerófilo.",
+  "altura": "Hasta 6–15 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Flores pequeñas blanco-amarillentas en invierno; frutos verdes comestibles.",
+  "fauna": "Árbol resistente que da sombra y protege suelos en laderas secas.",
+  "curiosidad": "Sus hojas son una de las plantas medicinales chilenas más conocidas en el mundo.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "matico",
@@ -152,7 +192,15 @@
   "preparacion": "Infusión de hojas, o lavados de la piel con la infusión fría.",
   "precaucion": "No usar en embarazo, lactancia ni en niños sin indicación de un profesional de la salud.",
   "foto": null,
-  "orden": 6
+  "orden": 6,
+  "origen": "Nativo de Chile, Argentina y Perú; en Chile desde Coquimbo hasta Aysén.",
+  "altura": "Arbusto de 2–4 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Flores naranjas agrupadas en esferas en primavera y verano.",
+  "fauna": "Atrae picaflores, mariposas y abejas.",
+  "curiosidad": "Su nombre científico, globosa, se refiere a la forma de pelota de sus flores.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "alerce",
@@ -178,7 +226,15 @@
   "preparacion": "",
   "precaucion": "Esta especie no se usa como planta medicinal.",
   "foto": null,
-  "orden": 7
+  "orden": 7,
+  "origen": "Endémico de Chile y Argentina, en la cordillera de la Costa y de los Andes del sur. En Cochamó sobreviven parches remanentes sobre los 1.000 m.",
+  "altura": "Hasta 40–50 m.",
+  "crecimiento": "Extremadamente lento: puede vivir más de 3.000 años.",
+  "floracion": "Conífera: conos pequeños y redondeados.",
+  "fauna": "Sus bosques son hábitat de especies amenazadas del bosque templado.",
+  "curiosidad": "Es Monumento Natural de Chile desde 1976 y una de las especies arbóreas más longevas del planeta.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "coihue",
@@ -204,7 +260,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 8
+  "orden": 8,
+  "origen": "Nativo de Chile y Argentina, desde la Región del Maule hasta Aysén.",
+  "altura": "Hasta 40–50 m.",
+  "crecimiento": "Rápido para un árbol nativo.",
+  "floracion": "Flores pequeñas poco visibles; frutos en cúpulas con tres nueces pequeñas.",
+  "fauna": "Sus grandes troncos albergan aves, hongos e insectos del bosque.",
+  "curiosidad": "Es uno de los árboles más altos de los bosques del sur de Chile.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "coihue-de-chiloe",
@@ -229,7 +293,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 9
+  "orden": 9,
+  "origen": "Endémico de Chile, en zonas muy lluviosas desde Valdivia hasta Aysén, incluido Chiloé.",
+  "altura": "Hasta 30–35 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores pequeñas; frutos en cúpulas.",
+  "fauna": "Forma parte de los bosques siempreverdes más húmedos.",
+  "curiosidad": "Sus hojas brillantes (\"nitida\") lo distinguen de otros coihues.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "coihue-de-magallanes",
@@ -254,7 +326,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 10
+  "orden": 10,
+  "origen": "Nativo de Chile y Argentina, desde Valdivia hasta Tierra del Fuego.",
+  "altura": "Hasta 25–30 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores pequeñas; frutos en cúpulas.",
+  "fauna": "Uno de los árboles que forman el bosque subantártico.",
+  "curiosidad": "Es el árbol siempreverde que crece más al sur del mundo.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "lenga",
@@ -280,7 +360,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 11
+  "orden": 11,
+  "origen": "Nativa de Chile y Argentina, en las montañas desde la Región del Maule hasta Tierra del Fuego.",
+  "altura": "Hasta 30 m; en el límite de la vegetación crece achaparrada.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores pequeñas en primavera; frutos en cúpulas.",
+  "fauna": "En Cochamó es el bosque dominante sobre los 1.000 m de altura.",
+  "curiosidad": "En otoño sus hojas se tiñen de rojo y amarillo antes de caer.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "nire",
@@ -306,7 +394,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 12
+  "orden": 12,
+  "origen": "Nativo de Chile y Argentina, desde el Maule hasta Tierra del Fuego.",
+  "altura": "Árbol de 10–15 m o arbusto en zonas frías.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores pequeñas; frutos en cúpulas.",
+  "fauna": "Coloniza terrenos pobres, mallines y hondonadas frías.",
+  "curiosidad": "Es el Nothofagus con mayor tolerancia a condiciones extremas.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "lenadura",
@@ -331,7 +427,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 13
+  "orden": 13,
+  "origen": "Nativa del sur de Chile y Argentina, en el sotobosque de bosques templados.",
+  "altura": "Árbol pequeño de 4–8 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Flores pequeñas; frutos en cápsula con semillas rojas.",
+  "fauna": "Ofrece refugio a aves pequeñas del sotobosque.",
+  "curiosidad": "Su madera es dura y se usaba para fabricar herramientas.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "luma",
@@ -357,7 +461,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 14
+  "orden": 14,
+  "origen": "Nativa del centro-sur de Chile y Argentina, en bosques húmedos.",
+  "altura": "Hasta 20 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Flores blancas y aromáticas; frutos rojo-negros comestibles (cauchao).",
+  "fauna": "Sus frutos alimentan a aves nativas.",
+  "curiosidad": "Su madera es tan dura que se usaba para bastones y mangos de herramientas.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "maiten",
@@ -383,7 +495,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 15
+  "orden": 15,
+  "origen": "Nativo de Chile y Argentina, desde Atacama hasta Aysén.",
+  "altura": "Hasta 15–20 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores pequeñas verdosas; frutos en cápsula con semillas rojas.",
+  "fauna": "Sus hojas son alimento para fauna nativa y ganado.",
+  "curiosidad": "Su copa colgante lo hace parecido a un sauce llorón.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "manio-de-hoja-corta",
@@ -408,7 +528,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 16
+  "orden": 16,
+  "origen": "Endémico de Chile y Argentina, en bosques húmedos del sur.",
+  "altura": "Hasta 30 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Conífera con conos carnosos pequeños.",
+  "fauna": "Parte del bosque siempreverde valdiviano.",
+  "curiosidad": "Es una conífera emparentada con los podocarpos del hemisferio sur.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "manio-de-hoja-punzante",
@@ -433,7 +561,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 17
+  "orden": 17,
+  "origen": "Nativo del sur de Chile y Argentina, en bosques muy lluviosos y turberas.",
+  "altura": "Hasta 15–25 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Conífera con semillas sobre un receptáculo carnoso.",
+  "fauna": "Crece en los bosques más húmedos del sur.",
+  "curiosidad": "Sus hojas terminan en una punta aguda.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "notro",
@@ -459,7 +595,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 18
+  "orden": 18,
+  "origen": "Nativo de Chile y Argentina, desde el Maule hasta Tierra del Fuego.",
+  "altura": "Árbol de 5–10 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Flores rojas intensas en primavera; frutos en folículos con semillas aladas.",
+  "fauna": "Es una de las principales fuentes de néctar para el picaflor chico.",
+  "curiosidad": "Es de los primeros árboles en colonizar terrenos despejados.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "patagua",
@@ -484,7 +628,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 19
+  "orden": 19,
+  "origen": "Nativa del sur de Chile y Argentina, en bosques húmedos y orillas de cursos de agua.",
+  "altura": "Árbol pequeño de 5–10 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores blancas; frutos en baya.",
+  "fauna": "Alimenta a aves e insectos.",
+  "curiosidad": "Pertenece a la familia de las mirtáceas, como el arrayán y la luma.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "radal",
@@ -510,7 +662,15 @@
   "preparacion": "Infusión suave de hojas.",
   "precaucion": "No usar en embarazo, lactancia ni en niños sin indicación de un profesional de la salud.",
   "foto": null,
-  "orden": 20
+  "orden": 20,
+  "origen": "Nativo de Chile y Argentina, desde Coquimbo hasta Aysén.",
+  "altura": "Hasta 10–15 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Flores color crema en racimos en primavera.",
+  "fauna": "Coloniza matorrales y renovales, protegiendo el suelo.",
+  "curiosidad": "Su madera tiene vetas muy decorativas.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "tepu",
@@ -535,7 +695,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 21
+  "orden": 21,
+  "origen": "Nativo del sur de Chile y Argentina, en suelos pantanosos.",
+  "altura": "Árbol pequeño de 4–8 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Flores blancas pequeñas.",
+  "fauna": "Forma \"tepuales\", bosques muy densos en zonas anegadas.",
+  "curiosidad": "Sus ramas se entrelazan tanto que los tepuales son casi impenetrables.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "tiaca",
@@ -560,7 +728,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 22
+  "orden": 22,
+  "origen": "Endémica de Chile y Argentina, en bosques húmedos del sur.",
+  "altura": "Hasta 15–20 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores blancas en racimos en verano.",
+  "fauna": "Muy importante para las abejas.",
+  "curiosidad": "Su néctar se usa en la producción de miel de bosque nativo.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "tineo",
@@ -586,7 +762,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 23
+  "orden": 23,
+  "origen": "Nativo de Chile y Argentina, en bosques húmedos del sur.",
+  "altura": "Hasta 30 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores blancas en espigas; frutos pequeños rojizos.",
+  "fauna": "Planta melífera muy valorada.",
+  "curiosidad": "La miel de tineo es apreciada en el sur de Chile.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "trevo",
@@ -611,7 +795,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 24
+  "orden": 24,
+  "origen": "Nativo del centro-sur de Chile y Argentina.",
+  "altura": "Hasta 20 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Flores blanco-amarillentas.",
+  "fauna": "Parte del bosque templado lluvioso.",
+  "curiosidad": "Es de la familia de las margaritas (asteráceas), algo poco común en un árbol.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "canelo-enano",
@@ -636,7 +828,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 25
+  "orden": 25,
+  "origen": "Nativo de la cordillera de Chile y Argentina.",
+  "altura": "Arbusto de 1–2 m.",
+  "crecimiento": "Lento.",
+  "floracion": "Flores blancas aromáticas.",
+  "fauna": "Crece en zonas altas con nieve en invierno.",
+  "curiosidad": "Es un pariente pequeño del canelo, adaptado a la montaña.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "chilco",
@@ -662,7 +862,15 @@
   "preparacion": "Infusión suave de hojas o flores.",
   "precaucion": "No usar en embarazo, lactancia ni en niños sin indicación de un profesional de la salud.",
   "foto": null,
-  "orden": 26
+  "orden": 26,
+  "origen": "Nativo de Chile y Argentina, en bordes de bosques y quebradas húmedas.",
+  "altura": "Arbusto de 1–3 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Flores colgantes rojas y moradas de primavera a otoño.",
+  "fauna": "Fuente clave de néctar para el picaflor.",
+  "curiosidad": "Es el antecesor silvestre de muchas fucsias de jardín.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "calafate",
@@ -688,7 +896,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 27
+  "orden": 27,
+  "origen": "Nativo de la Patagonia de Chile y Argentina.",
+  "altura": "Arbusto de 1–3 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores amarillas en primavera; frutos morados comestibles en verano.",
+  "fauna": "Sus frutos alimentan a aves.",
+  "curiosidad": "Dice la leyenda que quien come calafate vuelve a la Patagonia.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "michay",
@@ -714,7 +930,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 28
+  "orden": 28,
+  "origen": "Nativo del centro-sur de Chile y Argentina.",
+  "altura": "Arbusto de 2–3 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores naranjas en primavera; frutos azulados.",
+  "fauna": "Sus frutos alimentan a aves.",
+  "curiosidad": "Fue descrito por Charles Darwin durante su viaje por Chiloé.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "chaura",
@@ -739,7 +963,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 29
+  "orden": 29,
+  "origen": "Nativa del sur de Chile y Argentina.",
+  "altura": "Arbusto de 0,5–1,5 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores blancas en forma de campana; frutos rosados o blancos.",
+  "fauna": "Sus frutos alimentan a aves y pequeños mamíferos.",
+  "curiosidad": "Sus frutos son comestibles, pero de sabor suave.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "corcolen",
@@ -764,7 +996,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 30
+  "orden": 30,
+  "origen": "Nativo del centro-sur de Chile y Argentina.",
+  "altura": "Arbusto o arbolito de 3–5 m.",
+  "crecimiento": "Moderado.",
+  "floracion": "Flores amarillas muy perfumadas en primavera.",
+  "fauna": "Atrae abejas e insectos polinizadores.",
+  "curiosidad": "Sus pequeñas flores amarillas perfuman el borde del bosque en primavera.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "nipa",
@@ -790,7 +1030,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 31
+  "orden": 31,
+  "origen": "Nativa de Chile y Argentina, del centro al sur.",
+  "altura": "Arbusto de 1–3 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Flores rojas tubulares en primavera y verano.",
+  "fauna": "Atrae picaflores.",
+  "curiosidad": "Sus hojas son pegajosas y aromáticas.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "costilla-de-vaca",
@@ -815,7 +1063,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 32
+  "orden": 32,
+  "origen": "Nativo de Chile y Argentina, en quebradas y bosques húmedos.",
+  "altura": "Frondas de hasta 1,5 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Helecho: no tiene flores; se reproduce por esporas.",
+  "fauna": "Protege el suelo húmedo del bosque.",
+  "curiosidad": "Sus frondas recuerdan las costillas de un animal, de ahí su nombre.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "katalapi",
@@ -840,7 +1096,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 33
+  "orden": 33,
+  "origen": "Nativo del sur de Chile y Argentina.",
+  "altura": "Tronco de hasta 1–2 m con frondas rígidas.",
+  "crecimiento": "Lento.",
+  "floracion": "Helecho: se reproduce por esporas.",
+  "fauna": "Parte del sotobosque del sur.",
+  "curiosidad": "Puede formar un pequeño tronco, como un helecho arborescente.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "ampe",
@@ -865,7 +1129,15 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 34
+  "orden": 34,
+  "origen": "Nativo de Chile y otras zonas de Sudamérica, en bosques húmedos.",
+  "altura": "Frondas de hasta 3 m.",
+  "crecimiento": "Rápido.",
+  "floracion": "Helecho: se reproduce por esporas.",
+  "fauna": "Coloniza claros húmedos del bosque.",
+  "curiosidad": "El envés blanquecino de sus frondas lo hace fácil de reconocer.",
+  "foto_credito": "",
+  "foto_enlace": ""
  },
  {
   "slug": "pinque",
@@ -890,6 +1162,14 @@
   "preparacion": "",
   "precaucion": "",
   "foto": null,
-  "orden": 35
+  "orden": 35,
+  "origen": "Nativo del sur de Chile y otras zonas templadas del hemisferio sur.",
+  "altura": "Frondas de 10–20 cm.",
+  "crecimiento": "Moderado.",
+  "floracion": "Helecho: se reproduce por esporas.",
+  "fauna": "Cubre y protege el suelo en zonas frías y húmedas.",
+  "curiosidad": "Sus frondas nuevas nacen de color rojizo.",
+  "foto_credito": "",
+  "foto_enlace": ""
  }
 ]

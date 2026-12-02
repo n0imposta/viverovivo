@@ -86,9 +86,41 @@ Ten en cuenta:
 - Para cambiar la contraseña: `node server.js clave`.
 - Si después quieres pasar a Vercel, sube los mismos archivos: el sitio y tus datos funcionan igual.
 
+
+---
+
+## Novedades: seguimiento de árboles, comunidad, asistente y fotos
+
+### Seguimiento de cada árbol (panel → Ejemplares y QR → Seguimiento)
+- Registra el **custodio** (nombre público), **dónde crece** (sector general, nunca la dirección exacta) y la fecha de entrega.
+- Agrega registros a la **historia del árbol**: fecha, título, altura, salud, nota y foto.
+- Todo aparece en la ficha pública del QR (`/arbol/BV-0001`) como una línea de tiempo.
+
+### Reportes de la comunidad
+- Quien escanea el QR puede contar cómo va su árbol (altura, salud y comentario).
+- Los reportes **no se publican solos**: llegan a **panel → Reportes**, donde los apruebas o los descartas.
+- En **Vercel**, los reportes se guardan como *issues* de GitHub con la etiqueta `reporte`. Para activarlo:
+  1. Crea un token *fine-grained* solo para tu repositorio con permiso **Issues: Read and write**.
+  2. En Vercel → **Settings → Environment Variables** agrega `GITHUB_REPO` (`usuario/repositorio`) y `GITHUB_TOKEN` (ese token) y vuelve a desplegar.
+  3. El token con el que entras al panel necesita **Contents** e **Issues** en *Read and write*.
+- En tu **PC** (`iniciar.bat`), los reportes se guardan en `reportes.json` y funcionan sin configurar nada.
+- Sin configurar, el formulario envía el reporte por WhatsApp (si pusiste tu número en `config.js`).
+
+### Asistente “Pregúntale al bosque”
+- Aparece abajo a la derecha en todas las páginas.
+- **Funciona de inmediato** con la información del catálogo: cuidados, usos, origen, disponibilidad, y especies para sombra, frío o medicinales.
+- **Con IA (opcional):** agrega en Vercel la variable `ANTHROPIC_API_KEY` (clave de console.anthropic.com) y el asistente responderá con Claude usando tu catálogo. Tiene un límite de preguntas por persona para controlar el costo. En tu PC, define la variable antes de abrir el servidor: `set ANTHROPIC_API_KEY=...`.
+
+### Fotos referenciales
+- Las especies sin foto propia muestran automáticamente una **foto con licencia libre de Wikimedia Commons**, con el crédito del autor en la ficha, como exige la licencia.
+- En el panel, al editar una especie, **“Buscar foto referencial en Wikimedia”** la fija en el catálogo. También puedes subir tus propias fotos, que siempre son mejores.
+
+### La carpeta `api/`
+Es la única carpeta del proyecto: Vercel necesita que las funciones (`api/reporte.js`, `api/chat.js` y `api/_nucleo.js`) estén dentro de ella. Si al arrastrar archivos a GitHub no se crea la carpeta, usa **Add file → Create new file**, escribe `api/chat.js` como nombre (la barra crea la carpeta), pega el contenido y guarda. Repite con los otros dos archivos.
+
 ## Estructura
 
-Todos los archivos van en la **raíz del repositorio, sin carpetas**. Así se pueden subir arrastrándolos todos juntos en GitHub ("Add file → Upload files"). Las fotos que subas desde el panel quedan en la carpeta `fotos/`, que se crea sola.
+Todos los archivos van en la **raíz del repositorio**, salvo la carpeta `api/` (funciones de Vercel). Así se pueden subir arrastrándolos todos juntos en GitHub ("Add file → Upload files"). Las fotos que subas desde el panel quedan en la carpeta `fotos/`, que se crea sola.
 
 ## Notas sobre el contenido
 

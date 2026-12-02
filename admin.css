@@ -56,3 +56,10 @@
   .etiqueta span { display: block; font-size: 9pt; font-weight: 600; margin-top: 2mm; }
   .etiqueta small { display: block; font-size: 7pt; color: #555; }
 }
+
+.rep-lista { display: flex; flex-direction: column; gap: 12px; }
+.rep { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: flex-start; }
+.rep p { font-size: 14px; }
+.seg-item { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--borde); padding: 10px 0; font-size: 14px; }
+.seg-item:last-child { border-bottom: 0; }
+.seg-item img { width: 72px; height: 56px; object-fit: cover; border-radius: 8px; }
